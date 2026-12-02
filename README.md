@@ -9,15 +9,31 @@ index.php            wish list page (JS app)
 results.php          everyone's wishes this year (names containing "@" are masked: anna@x.com -> anna***)
 api/user.php         GET who am I / POST sign in with a name / DELETE sign out
 api/notes.php        GET my wishes / POST add / DELETE remove (always the signed-in user's own)
-assets/              style.css, app.js
+assets/              style.css, app.js, linkify.js (clickable links in wishes, JS side)
 partials/head.php    shared <head>
 src/bootstrap.php    config, DB connection, session + CSRF, validation helpers
+src/linkify.php      clickable links in wishes, PHP side (same rules as assets/linkify.js)
+tests/               link tests for both sides (./tests/run.sh); not deployed to the web root
 db/schema.sql        the live table definitions, plus one optional UNIQUE index
 config.example.php   copy to config.php (git-ignored) and fill in
 ```
 
 Signing in is by name only, with no password or verification. Anyone who types a name sees and
 edits that name's list. That is fine for a family; it is not real security.
+
+## Links in wishes
+
+Web addresses typed into a wish become clickable: anything starting with `http://`, `https://` or `www.`.
+The wish text itself is stored exactly as typed; links are made when a wish is displayed, so wishes written
+before this feature also become clickable.
+
+- The link shows the shop and the start of the address (`amazon.de/dp/B0ABC…`); the full address opens on click
+  and shows on hover. It opens in a new tab and does not tell the shop which site you came from.
+- Only `http`/`https` links are made. These stay plain text: addresses with `user@` in them, IP addresses,
+  `localhost`, names without a dot, non-ASCII host names, anything over 2000 bytes, and bare names without
+  `http://` or `www.` (for example `amazon.de/dp/...`).
+- `assets/linkify.js` (own list) and `src/linkify.php` (all-wishes page) implement the same rules.
+  `./tests/run.sh` (needs node and php) runs one shared list of cases, `tests/linkify-cases.json`, against both.
 
 ## Run locally
 

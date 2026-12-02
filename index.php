@@ -10,6 +10,7 @@ $pageTitle = 'Santa Letter';
 <html lang="en">
 <head>
 <?php require __DIR__ . '/partials/head.php'; ?>
+    <script src="<?= e(asset('linkify.js')) ?>" defer></script>
     <script src="<?= e(asset('app.js')) ?>" defer></script>
 </head>
 <body>

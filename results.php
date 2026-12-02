@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/src/bootstrap.php';
+require __DIR__ . '/src/linkify.php';
 
 [$from, $to] = year_range();
 $stmt = db()->prepare(
@@ -49,7 +50,7 @@ $pageTitle = 'All wishes';
         <h2 class="person"><?= e($person['name']) ?></h2>
         <ul class="notes">
 <?php foreach ($person['wishes'] as $wish): ?>
-            <li class="note"><p><?= e($wish) ?></p></li>
+            <li class="note"><p><?= linkify_html($wish) ?></p></li>
 <?php endforeach; ?>
         </ul>
     </section>

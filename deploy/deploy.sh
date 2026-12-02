@@ -28,7 +28,7 @@ main() {
     local KEEP_BACKUPS=${KEEP_BACKUPS:-5}
     local WEB_GROUP=${WEB_GROUP:-www-data}
     # Repo files that must not end up in the web root.
-    local EXCLUDE="db deploy README.md .gitignore config.example.php"
+    local EXCLUDE="db deploy tests README.md .gitignore config.example.php"
 
     local SUDO="sudo"
     [ "$(id -u)" -eq 0 ] && SUDO=""
