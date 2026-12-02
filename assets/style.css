@@ -112,6 +112,12 @@ textarea { resize: vertical; margin-bottom: .75rem; }
 .note p { flex: 1; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .note time { display: block; font-size: .8rem; color: var(--muted); }
 
+/* web addresses inside a wish (see assets/linkify.js, src/linkify.php) */
+.wish-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.wish-link:visited { color: #5a3d8a; }
+.wish-link:hover { color: var(--green-dark); text-decoration-thickness: 2px; }
+.wish-link::after { content: "\2197"; content: "\2197" / ""; margin-left: .15em; font-size: .85em; }
+
 .del {
     flex: none;
     width: 2rem;

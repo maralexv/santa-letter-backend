@@ -65,7 +65,7 @@
         li.className = 'note';
 
         const text = document.createElement('p');
-        text.textContent = note.text;           // textContent: wishes are never parsed as HTML
+        text.append(SantaLinkify.render(note.text));   // text nodes + safe <a> elements: wishes are never parsed as HTML
         if (note.time) {
             const time = document.createElement('time');
             time.textContent = note.time.slice(0, 10);
